@@ -419,7 +419,7 @@ with tabs[2]:
         # -----------------------------
         if model_name == "Random Forest":
             model = RandomForestClassifier(
-                n_estimators=300,
+                n_estimators=100,
                 random_state=int(random_state),
                 class_weight="balanced"
             )
@@ -431,9 +431,9 @@ with tabs[2]:
 
         else:  # XGBoost
             model = XGBClassifier(
-                n_estimators=400,
-                learning_rate=0.05,
-                max_depth=5,
+                n_estimators=100,
+                learning_rate=0.1,
+                max_depth=4,
                 subsample=0.9,
                 colsample_bytree=0.9,
                 eval_metric="logloss",
@@ -696,6 +696,7 @@ with tabs[3]:
 
         with st.expander("Show input row used for prediction"):
             st.dataframe(X_new, use_container_width=True)
+
 
 
 
